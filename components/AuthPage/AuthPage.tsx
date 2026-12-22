@@ -12,7 +12,7 @@ import { isSafePath } from "@/app/lib/returnTo";
 import AuthForm from "@/components/Auth/AuthForm";
 import "./AuthPage.css";
 
-const FALLBACK_IMAGE = "/assets/image/pho.png";
+const FALLBACK_IMAGE = "/assets/image/pho.webp";
 
 /**
  * The /auth page: a sign-in panel as the whole point of the page, on a moving

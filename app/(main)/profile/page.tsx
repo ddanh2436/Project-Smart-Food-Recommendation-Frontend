@@ -44,7 +44,7 @@ const TABS: { key: Tab; icon: React.ReactNode }[] = [
   { key: "security", icon: <FaLock /> },
 ];
 const CITIES = ["hanoi", "hcmc", "danang"];
-const FALLBACK_IMAGE = "/assets/image/pho.png";
+const FALLBACK_IMAGE = "/assets/image/pho.webp";
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 /**

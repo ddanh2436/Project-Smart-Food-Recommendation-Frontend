@@ -51,7 +51,7 @@ async function getCityData(cityKey: string) {
       image:
         item.photo?.kind && item.photo.kind !== 'food'
           ? '/assets/image/no-photo.jpg'
-          : item.avatarUrl || '/assets/image/pho.png',
+          : item.avatarUrl || '/assets/image/pho.webp',
       // `tags` is a Python list's string form, "['Hà Nội', 'Quận 1', 'Phở']";
       // splitting it on commas used to print "['Hà Nội'" as the dish.
       dish: firstDish(item.tags) ?? 'Món ngon',
@@ -79,7 +79,7 @@ export default async function Home() {
     titleEn: 'Hanoi',
     description: 'Thủ đô ngàn năm văn hiến, nơi hội tụ tinh hoa ẩm thực miền Bắc. Từ phở bò Lò Đúc đến bún chả Hàng Mành, mỗi món ăn là một câu chuyện văn hóa.',
     descriptionEn: 'The thousand-year-old capital, the convergence of Northern culinary essence. From Pho Lo Duc to Bun Cha Hang Manh, every dish tells a cultural story.',
-    coverImage: '/assets/image/Hanoi.png', 
+    coverImage: '/assets/image/Hanoi.webp', 
     restaurants: hanoiRestaurants,
   };
 
@@ -90,7 +90,7 @@ export default async function Home() {
     titleEn: 'Ho Chi Minh City',
     description: 'Thành phố không ngủ với nền ẩm thực đường phố sôi động. Nơi giao thoa của văn hóa Đông Tây, nổi tiếng với cơm tấm, bánh mì và vô vàn món ngon khác.',
     descriptionEn: 'The sleepless city with vibrant street food culture. Where East meets West, famous for Broken Rice (Com Tam), Banh Mi, and countless other delicacies.',
-    coverImage: '/assets/image/HCMC.png', 
+    coverImage: '/assets/image/HCMC.webp', 
     restaurants: hcmRestaurants,
     reverseLayout: true,
   };  

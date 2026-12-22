@@ -297,6 +297,7 @@
   font-size: 0.88rem;
 }
 .auth-form__switch button {
+  min-height: 24px;
   border: 0;
   background: none;
   padding: 0;
