@@ -102,7 +102,7 @@ const TopScoreSection = ({ criterion }: { criterion: Criterion }) => {
               restaurants.map((res) => (
                 <div key={res._id} className="rating-card clickable" onClick={() => handleCardClick(res)}>
                     <div className="card-image-wrapper">
-                      <Image src={res.avatarUrl || "/assets/image/pho.png"} alt={res.tenQuan} width={400} height={300} className="card-image" unoptimized={true} draggable={false} />
+                      <Image src={res.avatarUrl || "/assets/image/pho.webp"} alt={res.tenQuan} width={400} height={300} className="card-image" unoptimized={true} draggable={false} />
                       <div className="rating-badge" style={{ backgroundColor: color }}>
                         <ScoreBadge score={res[field]} />
                       </div>
@@ -145,7 +145,7 @@ const TopScoreSection = ({ criterion }: { criterion: Criterion }) => {
               <button className="modal-close-btn" onClick={closeModal}><XIcon /></button>
               <div className="modal-layout">
                 <div className="modal-image-col">
-                  <Image src={selectedRes.avatarUrl || "/assets/image/pho.png"} alt={selectedRes.tenQuan} width={900} height={700} className="modal-main-img" unoptimized={true} />
+                  <Image src={selectedRes.avatarUrl || "/assets/image/pho.webp"} alt={selectedRes.tenQuan} width={900} height={700} className="modal-main-img" unoptimized={true} />
                   <div className="modal-rating-overlay" style={{ background: overlay }}>
                     <span className="big-score"><ScoreBadge score={selectedRes[field]} withScale /></span>
                     <span className="score-label">

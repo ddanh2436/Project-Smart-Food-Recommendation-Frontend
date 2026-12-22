@@ -273,7 +273,7 @@ const AboutUsPage: React.FC = () => {
       <section id="our-story" className="about-section section-story">
         <div className="about-image-col animate-fadeIn stagger-delay-1">
           <Image
-            src="/assets/image/pho.png"
+            src="/assets/image/pho.webp"
             alt="Our Story"
             width={500}
             height={500}
@@ -316,7 +316,7 @@ const AboutUsPage: React.FC = () => {
         <div className="about-image-col animate-fadeIn stagger-delay-1">
           <div className="image-placeholder">
             <Image
-            src="/assets/image/members/Danh.png"
+            src="/assets/image/members/Danh.webp"
             alt="Duy Anh Profile"
             fill
             style={{ objectFit: "cover" }}
@@ -365,7 +365,7 @@ const AboutUsPage: React.FC = () => {
         <div className="about-image-col animate-fadeIn stagger-delay-1">
           <div className="image-placeholder">
             <Image
-            src="/assets/image/members/Khanh.png" 
+            src="/assets/image/members/Khanh.webp" 
             alt="Khanh's Profile"
             fill
             style={{ objectFit: "cover" }}

@@ -119,13 +119,13 @@ function CompareContent() {
                 <th key={place._id} scope="col">
                   <Link href={`/restaurants/${place._id}`} className="cmp-head-link">
                     <img
-                      src={place.avatarUrl || "/assets/image/pho.png"}
+                      src={place.avatarUrl || "/assets/image/pho.webp"}
                       alt=""
                       referrerPolicy="no-referrer"
                       onError={(event) => {
                         const target = event.target as HTMLImageElement;
-                        if (!target.src.includes("/assets/image/pho.png")) {
-                          target.src = "/assets/image/pho.png";
+                        if (!target.src.includes("/assets/image/pho.webp")) {
+                          target.src = "/assets/image/pho.webp";
                         }
                       }}
                     />

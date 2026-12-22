@@ -7,10 +7,28 @@ import Image from "next/image";
 import { useAuth } from "@/app/contexts/AuthContext";
 import "./CuisineDetail.css";
 
+interface CuisineContent {
+  title: string;
+  subtitle: string;
+  desc: string;
+  features: string[];
+  historyTitle: string;
+  historyContent: string;
+  historyCaption: string;
+  recipeTitle: string;
+  ingredientsTitle: string;
+  ingredientsList: string[];
+  stepsTitle: string;
+  stepsList: string[];
+}
+
 // Dữ liệu chi tiết (Đã thêm đầy đủ Lịch sử & Công thức cho cả 3 món)
-const cuisineDetails: any = {
+const cuisineDetails: Record<
+  string,
+  { img: string; historyImg: string; en: CuisineContent; vn: CuisineContent }
+> = {
   "pho": {
-    img: "/assets/image/about-us/aboutUs-slug/Pho-slug.png",
+    img: "/assets/image/about-us/aboutUs-slug/Pho-slug.webp",
     historyImg: "/assets/image/about-us/aboutUs-slug/Pho-history.png",
     en: {
       title: "Pho",

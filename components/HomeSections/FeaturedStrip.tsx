@@ -11,7 +11,7 @@ import "./FeaturedStrip.css";
 
 /** Seconds per card, so a longer list does not scroll faster. */
 const SECONDS_PER_CARD = 4;
-const FALLBACK_IMAGE = "/assets/image/pho.png";
+const FALLBACK_IMAGE = "/assets/image/pho.webp";
 
 /**
  * Featured restaurants, as a strip under the hero.

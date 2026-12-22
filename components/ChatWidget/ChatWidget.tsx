@@ -354,7 +354,7 @@ export default function ChatWidget() {
                           >
                             <div className="relative min-h-[84px] w-[84px] shrink-0 self-stretch overflow-hidden">
                               <img
-                                src={item.avatarUrl || "/assets/image/pho.png"}
+                                src={item.avatarUrl || "/assets/image/pho.webp"}
                                 alt=""
                                 referrerPolicy="no-referrer"
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none"
@@ -362,9 +362,9 @@ export default function ChatWidget() {
                                   const target =
                                     event.target as HTMLImageElement;
                                   if (
-                                    !target.src.includes("/assets/image/pho.png")
+                                    !target.src.includes("/assets/image/pho.webp")
                                   ) {
-                                    target.src = "/assets/image/pho.png";
+                                    target.src = "/assets/image/pho.webp";
                                   }
                                 }}
                               />

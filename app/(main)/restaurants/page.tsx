@@ -252,6 +252,9 @@ function RestaurantsContent() {
     setSelectedOrder(order);
     setIsOpenNow(open);
 
+    // A newer search can answer before an older one; the older is then ignored.
+    let cancelled = false;
+
     const fetchData = async () => {
       setLoading(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -282,6 +285,7 @@ function RestaurantsContent() {
           city,
           tag,
         });
+        if (cancelled) return;
 
         setRestaurants((response.data as Restaurant[]) || []);
         setTotalPages(response.totalPages || 1);
@@ -289,18 +293,22 @@ function RestaurantsContent() {
       } catch (error) {
         console.error("Failed to fetch restaurants:", error);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchData();
+
+    return () => {
+      cancelled = true;
+    };
   }, [searchParams, userLocation]); 
 
-  const updateURL = (newParams: any) => {
+  const updateURL = (newParams: Record<string, string>) => {
     const params = new URLSearchParams(searchParams.toString());
     Object.entries(newParams).forEach(([key, value]) => {
         if (value && value !== 'false') { 
-            params.set(key, value as string);
+            params.set(key, value);
         } else {
             params.delete(key);
         }
@@ -564,7 +572,7 @@ function RestaurantsContent() {
                   return (
                     <div key={res._id} className="rating-card clickable" onClick={() => openModal(res)}>
                       <div className="card-image-wrapper">
-                        <Image src={res.avatarUrl || "/assets/image/pho.png"} alt={res.tenQuan} width={400} height={300} className="card-image" unoptimized={true} />
+                        <Image src={res.avatarUrl || "/assets/image/pho.webp"} alt={res.tenQuan} width={400} height={300} className="card-image" unoptimized={true} />
                         
                         <div className={`rating-badge ${categoryClass}`}>
                           <ScoreBadge score={displayScore} />
@@ -679,7 +687,7 @@ function RestaurantsContent() {
                     </div>
                   ) : (
                     <>
-                      <Image src={selectedRes.avatarUrl || "/assets/image/pho.png"} alt={selectedRes.tenQuan} width={900} height={700} className="modal-main-img" unoptimized={true} />
+                      <Image src={selectedRes.avatarUrl || "/assets/image/pho.webp"} alt={selectedRes.tenQuan} width={900} height={700} className="modal-main-img" unoptimized={true} />
                       <div className="modal-rating-overlay">
                         <span className="big-score"><ScoreBadge score={selectedRes.diemTrungBinh} withScale /></span>
                         <span className="score-label">{getRatingLabel(selectedRes.diemTrungBinh)}</span>
