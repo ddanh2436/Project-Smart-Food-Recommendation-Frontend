@@ -222,6 +222,7 @@ const HeroSection: React.FC = () => {
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isUploading}
                   title={T.hero.imageSearch}
+                  aria-label={T.hero.imageSearch}
                 >
                   {isUploading ? "..." : <CameraIcon />}
                 </button>

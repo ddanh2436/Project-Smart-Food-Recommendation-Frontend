@@ -378,9 +378,7 @@
   border-radius: 6px;
   font-size: 12px;
   white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
+  display: none; /* chỉ tạo hộp khi hover, để không tràn khỏi nút */
   pointer-events: none;
   z-index: 100;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -397,9 +395,7 @@
   border-style: solid;
   border-color: #333 transparent transparent transparent;
   
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
+  display: none;
   pointer-events: none;
   z-index: 100;
 }
@@ -407,8 +403,7 @@
 /* Khi hover thì hiện Tooltip và Mũi tên */
 .camera-ai-btn:hover::after,
 .camera-ai-btn:hover::before {
-  opacity: 1;
-  visibility: visible;
+  display: block;
   transform: translateX(-50%) translateY(0);
 }
 

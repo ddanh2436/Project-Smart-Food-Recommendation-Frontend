@@ -598,6 +598,7 @@ function RestaurantsContent() {
                                     openModal(res, true);
                                 }}
                                 data-tooltip={t.routeTooltip}
+                                aria-label={t.routeTooltip}
                               >
                                 <DirectionIcon /> 
                               </button>
