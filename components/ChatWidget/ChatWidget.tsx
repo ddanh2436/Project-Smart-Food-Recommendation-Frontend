@@ -217,13 +217,15 @@ export default function ChatWidget() {
         role="dialog"
         aria-modal="false"
         aria-label={t.chat.ariaWindow}
-        className={`fixed z-[9999] flex flex-col overflow-hidden border border-stone-800 bg-stone-950 shadow-2xl shadow-black/70 transition-all duration-300 ease-out motion-reduce:transition-none
+        className={`fixed z-[9999] flex flex-col overflow-hidden border border-stone-800 bg-stone-950 shadow-2xl shadow-black/70 duration-300 ease-out motion-reduce:transition-none
           inset-x-0 bottom-0 top-0 rounded-none
           sm:left-auto sm:right-0 sm:w-[420px] sm:border-y-0 sm:border-r-0
           ${
             isOpen
-              ? "pointer-events-auto translate-y-0 opacity-100 sm:translate-x-0"
-              : "invisible translate-y-6 opacity-0 sm:translate-x-full sm:translate-y-0"
+              ? // Visible at once on opening, or the input cannot take focus yet;
+                // on closing, only after the slide.
+                "transition-[translate,opacity] translate-y-0 opacity-100 sm:translate-x-0"
+              : "invisible transition-all translate-y-6 opacity-0 sm:translate-x-full sm:translate-y-0"
           }`}
       >
         {/* -------- Header -------- */}

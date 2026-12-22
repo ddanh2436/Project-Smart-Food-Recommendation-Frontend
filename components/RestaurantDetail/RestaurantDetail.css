@@ -638,6 +638,9 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.similar-address svg {
+  display: inline; /* Tailwind đặt svg là block */
+}
 
 .similar-meta {
   display: flex;
