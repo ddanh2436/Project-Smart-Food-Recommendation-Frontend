@@ -3,7 +3,7 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 // [FIX] Import api từ lib thay vì dùng axios trực tiếp để đảm bảo BaseURL đúng (3001)
-import api from '@/app/lib/api'; 
+import api, { isSessionRejected, tokenStore } from '@/app/lib/api'; 
 import { useRouter } from 'next/navigation';
 import {
   getDict,
@@ -14,6 +14,9 @@ import {
 } from '@/app/lib/i18n';
 
 // The dictionary lives in app/lib/i18n.ts; see the note there.
+
+/** How long a sleeping backend gets to wake before the session is retried. */
+const PROFILE_RETRY_MS = 15_000;
 
 interface User {
   id: string;
@@ -61,12 +64,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [currentLang, setCurrentLang] = useState<Lang>('vn');
   const router = useRouter();
 
-  const loadUser = async () => {
+  /** Resolves to false when the server could not be asked, so the caller can retry. */
+  const loadUser = async (): Promise<boolean> => {
     const token = localStorage.getItem('accessToken');
     
     if (!token) {
         setIsLoading(false);
-        return;
+        return true;
     }
     
     try {
@@ -75,11 +79,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // api đã có sẵn header Authorization nhờ interceptor trong lib/api.ts
       const response = await api.get('/auth/profile');
       setUser(response.data);
+      return true;
     } catch (error) {
+      // The free backend sleeps: a timeout, network error or 5xx says nothing
+      // about the session, so only a real refusal signs the user out.
+      if (!isSessionRejected(error)) {
+        console.error('Could not load the profile:', error);
+        return false;
+      }
       console.error('Token invalid or expired:', error);
-      localStorage.removeItem('accessToken');
-      localStorage.removeItem('refreshToken');
+      tokenStore.clear();
       setUser(null);
+      return true;
     } finally {
         setIsLoading(false); 
     }
@@ -110,7 +121,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       /* storage blocked: fall back to the default language */
     }
 
-    loadUser();
+    let cancelled = false;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    loadUser().then((settled) => {
+      // One retry, not a loop: a backend still down after this needs a reload.
+      if (!settled && !cancelled) retryTimer = setTimeout(loadUser, PROFILE_RETRY_MS);
+    });
+    return () => {
+      cancelled = true;
+      clearTimeout(retryTimer);
+    };
   }, []);
 
   const setLang = (lang: Lang) => {

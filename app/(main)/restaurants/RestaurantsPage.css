@@ -23,6 +23,7 @@
 .page-title {
   font-family: var(--font-display);
   font-size: 3.5rem;
+  line-height: 1.2;
   color: #e9a004;
   margin-bottom: 0.5rem;
 }
@@ -161,12 +162,12 @@
   color: #aaa;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  text-overflow: ellipsis; /* chỉ có tác dụng trên khối thường, không phải flex */
 }
 .restaurant-address svg {
+  margin-right: 6px;
+  display: inline; /* Tailwind đặt svg là block */
+  vertical-align: -2px;
   color: #888;
   min-width: 14px;
 }

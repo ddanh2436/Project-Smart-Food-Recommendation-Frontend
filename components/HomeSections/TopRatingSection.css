@@ -180,12 +180,12 @@
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  text-overflow: ellipsis; /* chỉ có tác dụng trên khối thường, không phải flex */
 }
 .restaurant-address svg {
+  margin-right: 6px;
+  display: inline; /* Tailwind đặt svg là block */
+  vertical-align: -2px;
   min-width: 14px;
   color: #888;
 }

@@ -185,14 +185,14 @@ export default function ChatWidget() {
       <button
         onClick={() => setIsOpen(true)}
         aria-label={t.chat.openLabel}
-        className={`group fixed bottom-6 right-6 z-[9998] flex h-14 w-14 items-center justify-center rounded-full border border-amber-300/30 bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xl shadow-orange-950/40 transition duration-300 hover:scale-105 hover:shadow-orange-600/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 active:scale-95 motion-reduce:transition-none sm:h-16 sm:w-16 ${
+        className={`group fixed bottom-6 right-6 z-[9998] flex h-14 w-14 items-center justify-center rounded-full border border-amber-300/30 bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xl shadow-orange-950/40 transition-all duration-300 hover:scale-105 hover:shadow-orange-600/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 active:scale-95 motion-reduce:transition-none sm:h-16 sm:w-16 ${
           isOpen
-            ? "pointer-events-none scale-0 opacity-0"
+            ? "invisible scale-0 opacity-0"
             : "scale-100 opacity-100"
         }`}
       >
         <FaComments size={26} />
-        <span className="pointer-events-none absolute right-[4.5rem] hidden whitespace-nowrap rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs font-semibold text-amber-400 opacity-0 shadow-xl transition-opacity group-hover:opacity-100 sm:block">
+        <span className="pointer-events-none absolute right-[4.5rem] hidden whitespace-nowrap rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs font-semibold text-amber-400 shadow-xl sm:group-hover:block">
           {t.chat.bubble}
         </span>
       </button>
@@ -217,13 +217,15 @@ export default function ChatWidget() {
         role="dialog"
         aria-modal="false"
         aria-label={t.chat.ariaWindow}
-        className={`fixed z-[9999] flex flex-col overflow-hidden border border-stone-800 bg-stone-950 shadow-2xl shadow-black/70 transition-all duration-300 ease-out motion-reduce:transition-none
+        className={`fixed z-[9999] flex flex-col overflow-hidden border border-stone-800 bg-stone-950 shadow-2xl shadow-black/70 duration-300 ease-out motion-reduce:transition-none
           inset-x-0 bottom-0 top-0 rounded-none
           sm:left-auto sm:right-0 sm:w-[420px] sm:border-y-0 sm:border-r-0
           ${
             isOpen
-              ? "pointer-events-auto translate-y-0 opacity-100 sm:translate-x-0"
-              : "pointer-events-none translate-y-6 opacity-0 sm:translate-x-full sm:translate-y-0"
+              ? // Visible at once on opening, or the input cannot take focus yet;
+                // on closing, only after the slide.
+                "transition-[translate,opacity] translate-y-0 opacity-100 sm:translate-x-0"
+              : "invisible transition-all translate-y-6 opacity-0 sm:translate-x-full sm:translate-y-0"
           }`}
       >
         {/* -------- Header -------- */}
@@ -354,7 +356,7 @@ export default function ChatWidget() {
                           >
                             <div className="relative min-h-[84px] w-[84px] shrink-0 self-stretch overflow-hidden">
                               <img
-                                src={item.avatarUrl || "/assets/image/pho.png"}
+                                src={item.avatarUrl || "/assets/image/pho.webp"}
                                 alt=""
                                 referrerPolicy="no-referrer"
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none"
@@ -362,9 +364,9 @@ export default function ChatWidget() {
                                   const target =
                                     event.target as HTMLImageElement;
                                   if (
-                                    !target.src.includes("/assets/image/pho.png")
+                                    !target.src.includes("/assets/image/pho.webp")
                                   ) {
-                                    target.src = "/assets/image/pho.png";
+                                    target.src = "/assets/image/pho.webp";
                                   }
                                 }}
                               />

@@ -116,6 +116,12 @@ function notifyAuthFailure() {
   });
 }
 
+/** The server answered and refused the session, as opposed to not answering. */
+export function isSessionRejected(error: unknown): boolean {
+  const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+  return status === 401 || status === 403;
+}
+
 async function refreshAccessToken(): Promise<string | null> {
   const refreshToken = tokenStore.refresh;
   if (!refreshToken) return null;
@@ -130,14 +136,17 @@ async function refreshAccessToken(): Promise<string | null> {
 
     tokenStore.save(response.data.accessToken, response.data.refreshToken);
     return response.data.accessToken;
-  } catch {
+  } catch (error) {
     // Another tab shares this storage and may have rotated the token while
     // this request was in flight; the server refuses the old one. If a newer
     // pair is already stored, use it rather than signing the user out.
     if (tokenStore.refresh && tokenStore.refresh !== refreshToken) {
       return tokenStore.access;
     }
-    return null;
+    if (isSessionRejected(error)) return null;
+    // Timeout, offline or 5xx: the backend is asleep or down and has said
+    // nothing about the session, so fail this request and keep the tokens.
+    throw error;
   }
 }
 
@@ -232,9 +241,10 @@ api.interceptors.response.use(
 
     config._retried = true;
 
-    refreshPromise = refreshPromise ?? refreshAccessToken();
+    refreshPromise ??= refreshAccessToken().finally(() => {
+      refreshPromise = null;
+    });
     const newToken = await refreshPromise;
-    refreshPromise = null;
 
     if (!newToken) {
       notifyAuthFailure();
@@ -489,6 +499,9 @@ export function getHomeRails(city = ""): Promise<Record<HomeRail, Restaurant[]>>
         .slice(0, count);
       rails[rail].forEach((r) => seen.add(r._id));
     }
+    // getRestaurants reports a failure as an empty page, so an empty list is
+    // not worth keeping: drop the entry and let a later render retry.
+    if (lists.some((list) => list.length === 0)) homeRails.delete(city);
     return rails;
   });
   pending.catch(() => homeRails.delete(city)); // let a later render retry

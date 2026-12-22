@@ -241,7 +241,7 @@ const TopRatingSection = () => {
                   >
                     <div className="card-image-wrapper">
                       <Image
-                        src={res.avatarUrl || "/assets/image/pho.png"}
+                        src={res.avatarUrl || "/assets/image/pho.webp"}
                         alt={res.tenQuan}
                         width={400}
                         height={300}
@@ -299,7 +299,7 @@ const TopRatingSection = () => {
               <div className="modal-layout">
                 <div className="modal-image-col">
                   <Image
-                    src={selectedRes.avatarUrl || "/assets/image/pho.png"}
+                    src={selectedRes.avatarUrl || "/assets/image/pho.webp"}
                     alt={selectedRes.tenQuan}
                     width={900}
                     height={700}

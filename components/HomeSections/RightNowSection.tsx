@@ -210,7 +210,7 @@ function Reel({
       <span className="rn-pick-badge">{t.rightNow.picking}</span>
       {place && (
         <div className="rn-reel-frame">
-          <img src={place.avatarUrl || "/assets/image/pho.png"} alt="" referrerPolicy="no-referrer" />
+          <img src={place.avatarUrl || "/assets/image/pho.webp"} alt="" referrerPolicy="no-referrer" />
           <span className="rn-reel-name">{place.tenQuan}</span>
         </div>
       )}
@@ -245,13 +245,13 @@ function PickCard({
       <Link href={`/restaurants/${place._id}`} className="rn-pick-link">
         <img
           className="rn-pick-img"
-          src={place.avatarUrl || "/assets/image/pho.png"}
+          src={place.avatarUrl || "/assets/image/pho.webp"}
           alt=""
           referrerPolicy="no-referrer"
           onError={(event) => {
             const target = event.target as HTMLImageElement;
-            if (!target.src.includes("/assets/image/pho.png")) {
-              target.src = "/assets/image/pho.png";
+            if (!target.src.includes("/assets/image/pho.webp")) {
+              target.src = "/assets/image/pho.webp";
             }
           }}
         />
@@ -288,14 +288,14 @@ function RestaurantCard({
       <Link href={`/restaurants/${place._id}`} className="rn-card-link">
         <div className="rn-card-media">
           <img
-            src={place.avatarUrl || "/assets/image/pho.png"}
+            src={place.avatarUrl || "/assets/image/pho.webp"}
             alt=""
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={(event) => {
               const target = event.target as HTMLImageElement;
-              if (!target.src.includes("/assets/image/pho.png")) {
-                target.src = "/assets/image/pho.png";
+              if (!target.src.includes("/assets/image/pho.webp")) {
+                target.src = "/assets/image/pho.webp";
               }
             }}
           />

@@ -157,7 +157,8 @@
 }
 @media (max-width: 600px) {
   .rmap { height: 380px; }
-  .rmap-card { left: 10px; right: 10px; bottom: 10px; }
+  /* 40px: the map credit wraps to two lines here and must stay readable. */
+  .rmap-card { left: 10px; right: 10px; bottom: 40px; }
 }
 
 /* Light street tiles turned dark, so zooming past 16 keeps the look. */

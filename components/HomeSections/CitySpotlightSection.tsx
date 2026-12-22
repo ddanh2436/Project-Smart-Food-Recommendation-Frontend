@@ -91,7 +91,7 @@ const CitySpotlightSection: React.FC<CitySpotlightProps> = ({
                 <Link href={`/restaurants/${res.id}`} key={res.id} className="res-card">
                     <div className="res-img-wrapper">
                         <Image 
-                            src={res.image || '/assets/image/pho.png'} 
+                            src={res.image || '/assets/image/pho.webp'} 
                             alt={res.name} 
                             width={120} height={120} 
                             className="res-img" 

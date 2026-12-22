@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { logout } from '@/app/lib/api';
 import { authHref } from '@/app/lib/returnTo';
 import { requestChatDrawer } from '@/app/lib/chatEvents';
-import { dictionaries } from '@/app/lib/i18n';
+import { dictionaries, type Dict } from '@/app/lib/i18n';
 
 // --- Icons (Giữ nguyên) ---
 const DropdownArrow = () => (
@@ -51,7 +51,7 @@ const LogoutModalIcon = () => (
   </svg>
 );
 
-const LogoutModal: React.FC<any> = ({ T, onConfirm, onCancel }) => (
+const LogoutModal: React.FC<{ T: Dict; onConfirm: () => void; onCancel: () => void }> = ({ T, onConfirm, onCancel }) => (
     <div className="modal-overlay" onClick={onCancel}>
         <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-icon-wrapper">
@@ -87,9 +87,13 @@ const Header: React.FC = () => {
   // in their place, so on a phone the pages could not be reached from here.
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  useEffect(() => {
+  // Close it on navigation. Adjusted during render rather than in an effect, so
+  // the new page is never painted with the menu still over it.
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
     setIsMenuOpen(false);
-  }, [pathname]);
+  }
   useEffect(() => {
     if (!isMenuOpen) return;
     const onKey = (event: KeyboardEvent) => {

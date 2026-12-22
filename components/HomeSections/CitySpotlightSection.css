@@ -255,6 +255,10 @@
     max-width: 100%;
   }
 
+  .spotlight-visuals {
+    width: 100%; /* nếu không sẽ rộng theo tên quán dài và tràn màn hình */
+  }
+
   .restaurant-cards {
     margin: 0 auto;
   }

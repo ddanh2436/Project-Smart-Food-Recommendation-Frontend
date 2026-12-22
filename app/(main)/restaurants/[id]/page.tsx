@@ -211,7 +211,7 @@ export default function RestaurantDetailPage() {
         {/* ------------------------------ Hero ----------------------------- */}
         <header className="detail-hero">
           <Image
-            src={restaurant.avatarUrl || "/assets/image/pho.png"}
+            src={restaurant.avatarUrl || "/assets/image/pho.webp"}
             alt={restaurant.tenQuan}
             width={1600}
             height={700}

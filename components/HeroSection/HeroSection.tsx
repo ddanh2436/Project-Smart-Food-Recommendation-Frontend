@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import "./HeroSection.css";
 import { useTranslation } from "@/app/hooks/useTranslation";
 import { useRouter } from "next/navigation";
-import { searchRestaurantsByImage } from "@/app/lib/api"; 
+import { searchRestaurantsByImage, type ImageSearchResult } from "@/app/lib/api"; 
 import { ScoreBadge } from "@/components/Score/Score";
 import toast from "react-hot-toast";
 import { FaMapMarkerAlt, FaStore, FaTimes, FaUtensils } from "react-icons/fa";
@@ -53,7 +53,7 @@ const HeroSection: React.FC = () => {
   
   // State cho tìm kiếm hình ảnh
   const [isUploading, setIsUploading] = useState(false);
-  const [imageResult, setImageResult] = useState<any>(null);
+  const [imageResult, setImageResult] = useState<ImageSearchResult | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // --- STATE LỊCH SỬ TÌM KIẾM ---
@@ -222,6 +222,7 @@ const HeroSection: React.FC = () => {
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isUploading}
                   title={T.hero.imageSearch}
+                  aria-label={T.hero.imageSearch}
                 >
                   {isUploading ? "..." : <CameraIcon />}
                 </button>
@@ -372,7 +373,7 @@ const HeroSection: React.FC = () => {
                  </div>
               ) : (
                 <div className="result-grid">
-                  {imageResult.data.map((res: any) => (
+                  {imageResult.data.map((res) => (
                     <div 
                       key={res._id} 
                       className="result-card-modern" 
@@ -381,13 +382,13 @@ const HeroSection: React.FC = () => {
                       {/* Hình ảnh Card */}
                       <div className="card-image-wrapper">
                         <img 
-                          src={res.avatarUrl || "/assets/image/pho.png"} 
+                          src={res.avatarUrl || "/assets/image/pho.webp"} 
                           alt={res.tenQuan}
                           className="card-img"
                           referrerPolicy="no-referrer" // Quan trọng để load ảnh Foody
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
-                            target.src = "/assets/image/pho.png";
+                            target.src = "/assets/image/pho.webp";
                           }}
                         />
                         <div className="card-rating-badge">

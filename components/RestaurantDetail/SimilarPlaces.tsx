@@ -91,14 +91,14 @@ export default function SimilarPlaces({
               <Link href={`/restaurants/${place._id}`} className="similar-link">
                 <div className="similar-image">
                   <img
-                    src={place.avatarUrl || "/assets/image/pho.png"}
+                    src={place.avatarUrl || "/assets/image/pho.webp"}
                     alt=""
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     onError={(event) => {
                       const target = event.target as HTMLImageElement;
-                      if (!target.src.includes("/assets/image/pho.png")) {
-                        target.src = "/assets/image/pho.png";
+                      if (!target.src.includes("/assets/image/pho.webp")) {
+                        target.src = "/assets/image/pho.webp";
                       }
                     }}
                   />

@@ -638,6 +638,9 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.similar-address svg {
+  display: inline; /* Tailwind đặt svg là block */
+}
 
 .similar-meta {
   display: flex;
@@ -829,6 +832,7 @@
   font-size: 0.8rem;
 }
 .amenity-more {
+  min-height: 24px;
   grid-column: 1 / -1;
   justify-self: start;
   padding: 0;

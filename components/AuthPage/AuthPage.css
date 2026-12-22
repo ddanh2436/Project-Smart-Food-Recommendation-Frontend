@@ -23,7 +23,7 @@
   position: absolute;
   inset: -4%;
   z-index: -3;
-  background: url("/assets/image/login-background.png") center / cover no-repeat;
+  background: url("/assets/image/login-background.webp") center / cover no-repeat;
   filter: blur(6px) brightness(0.38) saturate(1.15);
   animation: auth-kenburns 32s ease-in-out infinite alternate;
 }

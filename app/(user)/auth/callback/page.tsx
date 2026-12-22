@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/app/contexts/AuthContext";
-import { getProfile, tokenStore } from "@/app/lib/api";
+import { getProfile, isSessionRejected, tokenStore } from "@/app/lib/api";
 import { useTranslation } from "@/app/hooks/useTranslation";
 import { takeReturnTo } from "@/app/lib/returnTo";
 
@@ -42,6 +42,7 @@ export default function AuthCallbackPage() {
     const refreshToken = params.get("refreshToken");
 
     if (!accessToken || !refreshToken) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL fragment exists only in the browser, so this cannot be known during render
       setError(t.auth.callbackMissing);
       const timer = setTimeout(() => router.replace("/auth"), 1800);
       return () => clearTimeout(timer);
@@ -59,7 +60,13 @@ export default function AuthCallbackPage() {
         // Back to the page sign-in was started from, if it was the dialog.
         router.replace(takeReturnTo());
       })
-      .catch(() => {
+      .catch((error) => {
+        if (!isSessionRejected(error)) {
+          // The backend did not answer, so the fresh tokens are still good. A
+          // full load lets AuthContext ask again, with its retry.
+          window.location.replace(takeReturnTo());
+          return;
+        }
         tokenStore.clear();
         setError(t.auth.callbackNoProfile);
         setTimeout(() => router.replace("/auth"), 1800);
